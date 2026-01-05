@@ -1,0 +1,686 @@
+:root{
+    --ff-primary:  "Be Vietnam Pro", sans-serif;
+
+    --clr-primary-500: hsl(228, 39%, 23%);
+
+    --clr-accent-400: hsl(12, 88%, 59%);
+
+    --clr-neutral-50: hsl(0, 0%, 98%);
+    --clr-neutral-200: hsl(13, 100%, 96%);
+    --clr-neutral-300: #a8a9ad;
+    --clr-neutral-900: hsl(233, 12%, 13%);
+
+    /*root: 16px*/
+    --fs-4xl: clamp(2rem , .5rem + 5vw , 3.5rem);  /* 56px */
+    --fs-3xl: clamp(1.8rem,.5rem + 5vw, 3.125rem);  /* 50px */
+    --fs-2xl: clamp(1.4rem,.5rem + 5vw, 2.375rem);  /* 38px */
+    --fs-xl: clamp(1.35rem,.5rem + 5vw, 2.25rem);    /* 36px */
+    --fs-lg: clamp(.8rem, .5rem + 2vw, 1.5rem); /* 24px */
+    --fs-md: clamp(.9rem,1rem + 3vw, 1rem);    /* 16px */
+    --fs-sm: clamp(.5rem, .4rem + 1vw, .875rem);   /* 14px */
+
+    --screen-sm: 375px;
+    --screen-md: 800px;
+    --screen-lg: 1440px
+}
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin */
+*{
+  margin: 0;
+  padding:0;
+  font:inherit;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+/* Set core root defaults */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+html,
+body{
+  height: 100%;
+  overflow-x: hidden;
+
+}
+
+/* Set core body defaults */
+body {
+  font-family: var(--ff-primary);
+  font-size: var(--fs-md);
+  color: var(--clr-neutral-300);
+  background-color: var(--clr-neutral-50);
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+a:hover{
+  cursor: pointer;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+
+/* Make images easier to work with */
+img,
+picture,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family: var(--ff-secondary);
+  font-weight: 400;
+}
+
+/* Remove all animations, transitions and smooth scroll for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+   scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============= END OF RESET ============= */
+
+
+h1,h2,h3,h4,h5,h6{
+  color: var(--clr-primary-500);
+  font-weight: 700;
+}
+
+h1{
+  font-size: 2.3rem;
+}
+
+h2{
+  font-size: 1.7rem;
+}
+
+h3{
+  font-size: 1.8rem;
+}
+
+p{
+  line-height: 1.5;
+}
+
+.wrapper{
+  width: 90%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.btn{
+  font-size: .8rem;
+  color: var(--clr-accent-400);
+  border-radius: 28px;
+  background-color: #fff;
+  padding: .8rem 1.8rem;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn--accent{
+  color: #fff;
+  border-radius: 28px;
+  background-color: var(--clr-accent-400);
+  box-shadow: 0 7px 10px hsla(12, 88%, 59%, 0.521);
+}
+
+.btn-secondary{
+  color: #000;
+  border-color: #000;
+}
+
+.pattern{
+  background-repeat: no-repeat;
+  background-size: cover;
+  inset: -300px -100px auto auto;
+  position: absolute;
+  z-index: -1;
+}
+
+/* ====================header=================== */
+
+header .wrapper{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+header nav ul{
+  display: flex;
+  gap: 1rem;
+  color: var(--clr-primary-500);
+}
+
+header .btn-open, header .btn-close{
+  display: none;
+}
+
+@media(width <= 800px){
+
+  header{
+    position: relative;
+  }
+
+  header .nav{
+    z-index: 100;
+  }
+
+  header nav[data-visible=false], header .btn--accent{
+    display: none;
+  }
+
+  header nav[data-visible=true],
+  header nav[data-visible="closing"]{
+    display: block;
+    background: #fff;
+    text-align: center;
+    position: absolute;
+    inset: 100% 5% auto 5%;
+    padding-block: 2.5rem;
+    border-radius: 6px;
+  }
+  header nav[data-visible=true]{
+    animation: fadeIn 400ms ease;
+  }
+  header nav[data-visible="closing"]{
+    animation: fadeOut 400ms ease;
+  }
+  body:has(header nav[data-visible=true]){
+    /* disables scrolling when nav is open! */
+    overflow-y: hidden;
+  }
+  body:has(header nav[data-visible=true]) .overlay{
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(transparent 2%, #0808087f);
+  }
+  header nav ul{
+    display: grid;
+    gap: 1.5rem;
+  }
+  .btn-open,.btn-close{
+    border: 0;
+  }
+  header:has(nav[data-visible=false]) .btn-open
+  {
+    display: block;
+  }
+  header:has(nav[data-visible=true]) .btn-open,
+  header:has(nav[data-visible=closing]) .btn-open{
+    display: none;
+  }
+  header:has(nav[data-visible=false]) .btn-close{
+    display: none;
+  }
+  header:has(nav[data-visible=true]) .btn-close,
+  header:has(nav[data-visible=closing]) .btn-close{
+    display: block;
+  }
+}
+
+/* ==============hero============== */
+
+
+.pattern--intro{
+  background-image: url("images/bg-tablet-pattern.svg");
+  background-position: bottom;
+  inset: -300px -100px auto auto;
+  width: 750px;
+  height: 750px;
+}
+
+.hero{
+  position: relative;
+}
+
+.hero .grid-2-cols{
+  display: grid;
+  gap: 1rem;
+}
+
+.hero p{
+  margin-block: 1rem 2rem;
+  max-width: 33ch;
+}
+
+@media(width <= 800px){
+  .pattern--intro{
+    top: -180px;
+    width: 400px;
+    height: 400px;
+  }
+  .hero{
+    text-align: center;
+  }
+  .hero p{
+    margin-inline: auto;
+  }
+  .hero-col-1 img{
+    width: 70%;
+    min-width: 300px;
+    margin-inline: auto;
+  }
+}
+
+@media(width > 800px){
+  .grid-2-cols{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    justify-items: space-between;
+    align-items: center;
+  }
+  .hero-col-1{
+    grid-column: 2 / 3;
+    margin-left: auto;
+  }
+  .hero-col-2{
+    grid-column: 1 / 2;
+  }
+}
+
+
+/* =================features=================== */
+
+.features{
+  margin-block: 6rem;
+  position: relative;
+}
+
+.pattern--features{
+  background-image: url("images/bg-tablet-pattern.svg");
+  background-position: bottom;
+  inset: auto auto -340px -220px;
+  max-height: 750px;
+  max-width: 750px;
+  min-width: 350px;
+  min-height: 350px;
+}
+
+.features-list{
+  display: grid;
+  gap: 2.5rem;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.features-list-item h3{
+  background-color: var(--clr-neutral-200);
+  padding-block: .5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.features-list-item h3 span{
+  padding: .5rem 1.5rem;
+  margin-right: .5rem;
+  color: #fff;
+  border-radius: 24px;
+  background: var(--clr-accent-400);
+}
+
+@media(width <= 800px){
+  .pattern--features{
+    background-position: top;
+    inset: -340px -220px auto auto;
+  }
+  .features .wrapper{
+    width: 95%;
+  }
+  .features-col-1 {
+    text-align: center;
+    line-height: 1.8;
+    font-size: .9rem;
+    max-width: 300px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+}
+
+@media(width > 800px){
+  .features-col-1{
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    max-width: 350px;
+  }
+  .features-col-2{
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ================CAROUSEL================ */
+
+.carousel{
+  text-align: center;
+}
+
+.carousel-wrapper{
+  position: relative;
+  height: 50vh;
+  width: 95%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.carousel-track{
+  --card-gap: 16px;
+  --card-width: 354px;
+  margin-block: 2rem;
+  display: grid;
+  align-items: baseline;
+  gap: var(--card-gap);
+  grid-auto-flow: column;
+  transition: all 400ms ease;
+  width: fit-content;
+  /* width: calc(var(--card-width) * 4 + 3 * var(--card-gap)); */
+  margin-left: calc((100% - var(--card-width)) / 2);
+}
+
+.carousel-card{
+  transition: opacity 1s ease;
+  display: grid;
+  width: var(--card-width);
+  gap: 1rem;
+}
+
+.carousel-card[data-visible = false]{
+  opacity: 0;
+}
+
+.carousel-card img{
+  margin-inline: auto;
+}
+
+.carousel-card p {
+  max-width: 45ch;
+  margin-inline: auto;
+}
+
+.carousel-dots{
+  position: absolute;
+  inset: auto 20% 10% 20%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.dot{
+  cursor: pointer;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  border: 1px solid var(--clr-accent-400);
+}
+
+.dot[data-active=true]{
+  background: var(--clr-accent-400);
+}
+
+.carousel .btn--accent{
+  margin-bottom: 2.5rem;
+}
+
+@media(width > 800px){
+  .carousel-track{
+    margin-left: calc((100% - var(--card-width) * 2 - var(--card-gap)) / 2);
+  }
+  .carousel-card[data-visible=true] + .carousel-card{
+    display: grid;
+    opacity: 1;
+  }
+  .dot:nth-child(4){
+    display: none;
+  }
+}
+@media(width > 1300px){
+  .carousel-card{
+    --card-width: 400px
+  }
+  .carousel-track{
+    margin-left: -90px;
+  }
+  .carousel-card[data-visible=true] + .carousel-card + .carousel-card{
+    display: grid;
+    opacity: 1;
+  }
+  .dot:nth-child(3){
+    display: none;
+  }
+}
+
+/* ============ CTA ============= */
+
+.pattern--CTA--2{
+  display: none;
+}
+.pattern--CTA{
+  background-image: url("images/bg-simplify-section-mobile.svg");
+  background-position: top right;
+  inset: 50px auto 20px 0;
+  max-height: 750px;
+  max-width: 750px;
+  min-width: 80px;
+  min-height: 80px;
+  z-index: 1;
+}
+
+.CTA{
+  background-color: var(--clr-accent-400);
+  padding-block: 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.CTA .wrapper{
+  display: grid;
+  gap: 2rem;
+  place-content: center;
+  text-align: center;
+}
+
+.CTA h2{
+  color: #fff;
+}
+
+.CTA .btn{
+  max-width: fit-content;
+  margin-inline: auto;
+}
+
+@media(width > 1100px){
+  .pattern--CTA{
+    left: 8%;
+  }
+}
+
+@media(width > 800px){
+  .pattern--CTA{
+    background-image: url("images/bg-simplify-section-desktop.svg");
+    background-position: bottom;
+    inset: 0;
+    top: -110px;
+    bottom: -20px;
+    left: 0;
+    right: -220px;
+    max-width: none;
+    max-height: none;
+  }
+  .pattern--CTA--2{
+    display: block;
+  }
+  .CTA{
+    padding-block: 3rem;
+  }
+  .CTA .wrapper{
+    grid-auto-flow: column;
+    place-content: space-between;
+    align-items: center;
+  }
+  .CTA h2{
+    max-width: 20ch;
+    text-align: left;
+  }
+}
+
+/* ==============footer========== */
+
+footer{
+  padding-block: 3.5rem;
+  background-color: var(--clr-neutral-900);
+  color: #fff;
+}
+
+footer .wrapper{
+  display: grid;
+  column-gap: 3rem;
+}
+
+.footer-CTA{
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.footer-CTA .btn--accent{
+  box-shadow: none;
+}
+
+.footer-CTA input{
+  font-size: .8rem;
+  padding: .8rem 1.2rem;
+  border-radius: 28px;
+  border: 0;
+}
+
+.footer-links{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+}
+
+.footer-links ul{
+  font-size: .9rem;
+  display: grid;
+  gap: 1rem;
+  place-content: start;
+}
+
+.footer-social{
+  display: grid;
+  gap: 3rem;
+}
+
+.footer-social ul:first-of-type{
+  display: flex;
+  gap: 2rem;
+  margin-inline: auto;
+}
+
+.footer-social ul:first-of-type img{
+  width: 30px;
+}
+
+
+
+.footer-copyright{
+  text-align: center;
+  font-size: .75rem;
+  color: var(--clr-neutral-300);
+}
+
+@media(width <= 800px){
+  footer .wrapper{
+    gap: 3rem;
+  }
+  .footer-social > a{
+  margin-inline: auto;
+  }
+}
+
+@media(width > 800px){
+  footer .wrapper{
+    grid-auto-flow: column;
+    grid-template-columns: 1fr 2fr  1fr;
+    grid-template-rows: 1fr auto;
+    
+  }
+  .footer-CTA{
+    place-items: start;
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+  }
+  .footer-social{
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    place-content: space-between;
+  }
+  .footer-social ul:first-of-type{
+    gap: 1rem;
+  }
+  .footer-social > a{
+    grid-row: 1 / 2;
+  }
+  .footer-links{
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    gap: 1rem;
+  }
+  .footer-copyright{
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+    text-align: right;
+  }
+}
+
+@media(width > 2200px){
+  .pattern {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  0%{opacity: 0;}
+  100%{opacity: 1;}
+}
+
+@keyframes fadeOut {
+  0%{opacity: 1;}
+  100%{opacity: 0;}
+}
